@@ -3,3 +3,4 @@
 
 # Questions :
 * Dans matlab : A quoi sert le type image array ? Quelle différence avec le image ?
+* Roadmap
