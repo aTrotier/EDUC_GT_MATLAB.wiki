@@ -2,26 +2,28 @@ Welcome to the EDUC_GT_MATLAB wiki!
 
 # Plan
 
-1. setup matlab and test
+1. Setup matlab and verify installation
 2. Matlab external and execute
-3. Description des entrées (voir [valery](https://github.com/valeryozenne/Tuto_GT/tree/master/Part2))
-   * acquisition
-   * bucket
-   * buffer
-   * Image
-   * Image Array
-4. Expliquer quand utiliser l'un ou l'autre
-   * acquisition -> selfgating / ajouter traj / sliding window / filtre
-   * bucket -> sparse matrix (comme en CS ça réduit le temps de tranfert) / non cartesienn
-   * Buffer -> généralement on préfère travailler sur ça
-5. Description des sorties **a voir ce que stan a fait**
-   * image
-   * readout
-6. MP2RAGE -> 2 méthodes de reconstruction
-   * Bucket -> Montrer la différence de temps de tranfert comme exemple
-   * Buffer -> code clean de stan
-   * Utilisation de bart ??
-7. Non-cartésien 
-   * 2D Reco dans matlab Bart et/ou https://github.com/marcsous/nufft_3d
-   * 3D Reco dans matlab Bart -> parler dcf   
-   * Ajouter trajectoire à acquisition et reconstruire avec gadgetron.
+   * Running a Matlab gadget
+   * Joining a Matlab session to debug
+3. Description of available input(in)/output(out)
+   * acquisition  (in&out)
+   * bucket       (in)
+   * buffer       (in)
+   * imagearray   (in&out)
+   * image        (in&out)
+4. Context for each case above
+   * acquisition -> selfgating / add traj / sliding window / filter
+   * bucket      -> sparse matrix (CS) / non-Cartesian
+   * Buffer      -> preferable, sorted acquisition data
+   * imagearray  -> image processing (mapping)
+   * image       -> masking, segmentation
+6. Demo 1: MP2RAGE reconstruction
+   * Bucket -> Show workflow latency difference
+   * Buffer -> Enhancing steps to allow multiple dimensions
+   * Reconstruction with BART (called from Matlab)
+   * Image processing gadget
+7. Demo 2: Non-Cartesian 
+   * Reconstruction in Matlab (NUFFT or https://github.com/marcsous/nufft_3d)
+   * Reconstruction using BART from Matlab
+   * Add trajectory to acquisition and forward to gadgetron GriddingGadget
