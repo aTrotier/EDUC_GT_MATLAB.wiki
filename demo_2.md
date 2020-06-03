@@ -10,14 +10,24 @@ Speakers : Stanislas Rapacchi & Aurélien Trotier
 
  - [Foreword](#foreword)
  - [Setup for demo](#Setup-for-demo)
- - [Take a look at the data](#Take-a-look-at-the-data)
- - [Reconstruction of non-cartesian data using BART](#Reconstruction-of-non-cartesian-data-using-BART)
+ - [Part 1: Read the trajectory](Read-the-trajectory)
+    - [Take a look at the data](#Take-a-look-at-the-data)
+    - [Correct the reader](Correct-the-reader)
+    - [Part 1: Conclusion](#Part-1:-Conclusion)
+ - [Part 2: Reconstruction of non-cartesian data using BART](#Part-2:-Reconstruction-of-non-cartesian-data-using-BART)
+    - [Data format in BART](#Data-format-in-BART)
 
 ## Foreword
 
 Cartesian acquisition is a well known and documented type of MRI acquisition and Gadgetron is well equipped to reconstruct this kind of trajectory without going in a matlab/python gadget. non-cartesian acquisition has shown great promises in research however the flexibility in the trajectory choice is not well manage (for now) by Gadgetron during the reconstruction.
 
-In this demo we will show you how to reconstruct a non-cartesian dataset (spiral) using the BART toolbox.
+In this demo we will show you how to reconstruct a non-cartesian dataset (spiral) using the BART toolbox. Our matlab gadget needs to :
+
+* Read the trajectory
+* Gridding : resample the non-cartesian data on the k-space grid.
+* Estimate the coil sensitivity
+* Generate images
+* Send images
 
 ## Setup for demo
 
@@ -120,7 +130,9 @@ end
 
 This function is pretty empty but we want to prototype the reconstruction from there.
 
-## Take a look at the data
+## Part 1: Read the trajectory
+
+### Take a look at the data
 
 We first want to know how is stored the non-cartesian data and what field is available. Put a breakpoint on end and take a look at **acquisition**. Some fields are empty, like **acquisition.bits.reference** which means no readout has been tag as a reference readout in the sequence. 
 
@@ -154,14 +166,14 @@ ans =
 
 data :
 
-* 2554 -> readout lenght
-* 48 -> spiral interleaves
-* 4 -> channel
+* 2554 -> readout length **sRO**
+* 48 -> spiral interleaves **sProj**
+* 4 -> channel **nCh**
 
 trajectory : 
 
-* 2554 -> readout lenght
-* 48 -> spiral interleaves
+* 2554 -> readout length **sRO**
+* 48 -> spiral interleaves **sProj**
 * 3 -> kx/ky/kz trajectory
 
 **However, we know that it is a 2D-spiral acquistion. Why do we have a kz trajectory ?**
@@ -183,7 +195,7 @@ We can ask ourself why it is not store in the empty **density**. Short answer, i
 
 
 
-## Correct the reader
+### Correct the reader
 
 We want to correct our reader to take into account this "feature". Let's dive in the gadgetron-matlab. In **gadgetron-matlab/+gadgetron/+external/+readers** folder you can find all the reader available to read the data. We will create a new one based on the **read_recon_data.m** which is the one used when data are sent after the **BucketToBuffer gadget**.
 
@@ -244,10 +256,104 @@ ans =
 
 
 
-### First conclusion
+### Part 1: Conclusion
 
 We are able to read the non-cartesian data in matlab. As we saw, non-cartesian acquisition are often not well tagged/filled and requires to check the data/trajectory.
 
 
 
-## Reconstruction of non-cartesian data using BART
+## Part 2: Reconstruction of non-cartesian data using BART
+
+### Data format in BART
+
+We need to reshape the data according to the BART convention **[1 Readout Interleave channel]**
+
+```matlab
+matrice = acquisition.bits.buffer.data;
+[sRO, sProj, ~, nCh] = size(matrice);
+matrice = reshape(matrice,1,sRO,sProj,nCh);
+```
+
+For the trajectory, BART requires **[3 Readout Interleave channel]**. Our trajectory only has is equal to 2 along the first dimension because it is a 2D acquisition. We will just add zeros for the kz trajectory. We also need to scale the data accordingly.
+
+```matlab
+trajtmp = acquisition.bits.buffer.trajectory;
+% 3D traj : [3,sizeR, proj] (with zero if 2D)
+traj = zeros(3,size(trajtmp,2),size(trajtmp,3));
+traj(1:2,:,:)=trajtmp;
+traj = traj*connection.header.encoding.encodedSpace.fieldOfView_mm.x; % scaling 1/FOV unit
+```
+
+
+
+### Simple gridding : Adjoint
+
+Multiple possibilities are available under BART to do non-cartesian reconstruction. We will first work with the more obvious command **nufft**  for non-uniform fast fourier transform. Use `bart('nufft -h');` to see the different options :
+
+```matlab
+>> bart('nufft -h')
+Usage: nufft [-a] [-i] [-d ...] [-t] [-r] [-c] [-l f] [-P] [-s] [-g] [-1] <traj> <input> <output>
+
+Perform non-uniform Fast Fourier Transform.
+
+-a		adjoint
+-i		inverse
+-d x:y:z      	dimensions
+-t		Toeplitz embedding for inverse NUFFT
+-r		turn-off Toeplitz embedding for inverse NUFFT
+-c		Preconditioning for inverse NUFFT
+-l lambda      	l2 regularization
+-P		periodic k-space
+-s		DFT
+-g		GPU (only inverse)
+-1		use/return oversampled grid
+-h		help
+```
+
+The standard gridding is called with the option -a for adjoint reconstruction. The gridding operation is performed for each channel. We will do a sum-of-square reconstruction after that using the command `rss` of bart and then plot the results;
+
+```matlab
+agrid = bart('nufft -a', traj,matrice);
+agrid = bart('rss $(bart bitmask 3)',agrid);
+figure; imshow(agrid,[]);
+```
+
+**Image is blurred !** 
+
+This is due to the oversampling of the low frequency in the k-space. To compensate this effect we can use the **density** field. We need to multiply each point in the kspace by a weight.
+
+```matlab
+dcf = repmat(acquisition.bits.buffer.density,[1 1 1 nCh]);
+
+agrid = bart('nufft -a', traj,matrice.*dcf);
+agrid = bart('rss $(bart bitmask 3)',agrid);
+figure; imshow(agrid,[]);
+```
+
+**Much better !** 
+
+The adjoint gridding operation is fast because it is not an iterative reconstruction, however it require to know the density. Depending on your trajectory, you can either know an analytical solution or use the implementation of this paper [![DOI](https://zenodo.org/badge/DOI/10.1002/mrm.23041.svg)](https://doi.org/10.1002/mrm.23041) available [here](https://www.ismrm.org/mri_unbound/sequence.htm) for matlab and currently integrated in [a C++ gadget under Gadgetron](https://github.com/gadgetron/gadgetron/pull/845).
+
+
+
+### Iterative gridding : Inverse
+
+An other way to do the nufft is to use the option **-i** rather than **-a** and will compensates for density differences in k-space  [![DOI](https://zenodo.org/badge/DOI/10.1002/mrm.22453.svg)](https://doi.org/10.1002/mrm.22453)
+
+```matlab
+igrid = bart('nufft -i -c', traj,matrice);
+igrid = bart('rss $(bart bitmask 3)',igrid);
+figure; imshow(igrid,[]);
+```
+
+Image is not anymore blurred and results is suppose to be better. 
+
+Should i use the adjoint (with density) or iterative methode ?
+
+* If you want to be fast (real-time imaging) the adjoint is faster.
+
+* For 3D trajectories, the inverse nufft might not converge.
+
+* If the reconstruction is not converging in nufft, it will not converge in the pics tool and you will also need to pass the weight to the function using the option **-p** 
+
+  
