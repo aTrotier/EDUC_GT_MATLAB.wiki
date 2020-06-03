@@ -1,4 +1,6 @@
-### Review formalism of Matlab scripts and code
+# Introduction to Matlab environment
+
+	### Review formalism of Matlab scripts and code
 
 * Classes, packages in +folder, nested functions
 
@@ -45,6 +47,21 @@ end
 
 The variable noise_matrix is shared among all nested functions. One can define it, while another can use it internally. Safeguards have been remove for clarity, they are the user's responsibility! 
 
-* Data types definition
+* Data types and available input(in)/output(out)
+  * acquisition  (in&out)     -> self-gating / add trajectory / sliding window / filter
+  * bucket          (in)             -> sparse matrix (CS) / non-Cartesian acquisition
+  * buffer           (in)             -> sorted acquisition data (assuming Cartesian)
+  * imagearray  (in)             -> image processing (mapping)
+  * image            (in&out)   -> masking, segmentation
+
+These objects contain multiple objects inside, including:
+
+​           Data, Headers, Waveforms, Metadata, Trajectory, Density
+
+We will not review all these objects, their definitions, readers and writers (when completed) being available within the code.
+
 * Retrieve protocol headers (former xml) in Matlab
+
+While data (acquisition or image) carry individual headers, the global protocol header is the key to multiple parameters.
+
 * Connection next actions
