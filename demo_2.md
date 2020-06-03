@@ -9,7 +9,7 @@ Speakers : Stanislas Rapacchi & Aurélien Trotier
 ## Summary
 
  - [Foreword](#foreword)
- - [Procedure for demo](#Procedure for demo)
+ - [Setup for demo](#Setup for demo)
  - [A brief description of the class used to store readout, kspace or image data](#a-brief-description-of-the-class-used-to-store-readout-kspace-or-image-data)
    - [Readout](#readout)
    - [Kspace](#kspace)
