@@ -10,15 +10,15 @@ Speakers : Stanislas Rapacchi & Aurélien Trotier
 
  - [Foreword](#foreword)
  - [Setup for demo](#Setup-for-demo)
- - [Part 1: Read the trajectory](#Part-1: Read-the-trajectory)
+ - [Read the trajectory](#Read-the-trajectory)
     - [Take a look at the data](#Take-a-look-at-the-data)
     - [Correct the reader](Correct-the-reader)
-    - [Part 1: Conclusion](#Part-1: Conclusion)
- - [Part 2: Reconstruction of non-cartesian data using BART](#Part-2:-Reconstruction-of-non-cartesian-data-using-BART)
+    - [Conclusion](#Conclusion)
+ - [Reconstruction of non-cartesian data using BART](#Reconstruction-of-non-cartesian-data-using-BART)
     - [Data format in BART](#Data-format-in-BART)
-    - [Simple gridding : Adjoint](#Simple-gridding : Adjoint)
-    - [Iterative gridding : Inverse](#Iterative-gridding : Inverse)
-- [Part 3: Send the data](#Part-3: Send-the-data)
+    - [Simple gridding Adjoint](#Simple-gridding-Adjoint)
+    - [Iterative gridding Inverse](#Iterative-gridding-Inverse)
+- [Send the data](#Send-the-data)
 
 ## Foreword
 
@@ -133,7 +133,7 @@ end
 
 This function is pretty empty but we want to prototype the reconstruction from there.
 
-## Part 1: Read the trajectory
+## Read the trajectory
 
 ### Take a look at the data
 
@@ -259,13 +259,13 @@ ans =
 
 
 
-### Part 1: Conclusion
+### Conclusion
 
 We are able to read the non-cartesian data in matlab. As we saw, non-cartesian acquisition are often not well tagged/filled and requires to check the data/trajectory.
 
 
 
-## Part 2: Reconstruction of non-cartesian data using BART
+## Reconstruction of non-cartesian data using BART
 
 ### Data format in BART
 
@@ -289,7 +289,7 @@ traj = traj*connection.header.encoding.encodedSpace.fieldOfView_mm.x; % scaling 
 
 
 
-### Simple gridding : Adjoint
+### Simple gridding Adjoint
 
 Multiple possibilities are available under BART to do non-cartesian reconstruction. We will first work with the more obvious command **nufft**  for non-uniform fast fourier transform. Use `bart('nufft -h');` to see the different options :
 
@@ -339,7 +339,7 @@ The adjoint gridding operation is fast because it is not an iterative reconstruc
 
 
 
-### Iterative gridding : Inverse
+### Iterative gridding Inverse
 
 An other way to do the nufft is to use the option **-i** rather than **-a** and will compensates for density differences in k-space  [![DOI](https://zenodo.org/badge/DOI/10.1002/mrm.22453.svg)](https://doi.org/10.1002/mrm.22453)
 
@@ -361,7 +361,7 @@ Should i use the adjoint (with density) or iterative methode ?
 
 
 
-## Part 3: Send the data
+## Send the data
 
 Now we have 2 images (adjoint and inverse) and we want to send the results to gadgetron.
 
