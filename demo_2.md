@@ -390,7 +390,7 @@ end
 
 ```
 
-In order to send the 2 images we will loop through img_to_send and send them one-by-one.
+In order to send the 2 images we will loop through img_to_send and send them one-by-one and also specify the type of image, here magnitude.
 
 ```matlab
 for ii=1:length(img_to_send)
