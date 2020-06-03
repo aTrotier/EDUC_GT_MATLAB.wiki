@@ -57,29 +57,3 @@ These objects contain multiple objects inside, including:
 ​           Data, Headers, Waveforms, Metadata, Trajectory, Density
 
 We will not review all these objects, their definitions, readers and writers (when completed) being available within the code.
-
-== Let's move these parts into the next part==
-
-* Retrieve protocol headers (former xml) in Matlab
-
-While data (acquisition or image) carry individual headers, the global protocol header is the key to multiple parameters. Reader/writer for the protocol header are stored as:
-
- Writer to a xml format:  	 
-
-```
-gadgetron.type.xml.serialize
-```
-
- Reader from a xml string:  
-
-```
-gadgetron.type.xml.deserialize
-```
-
-The xml header has been discussed during Day 2 by Vinai Roopchansingh & J. Andrew Derbyshire. This header is automatically appended to the "Connection" and available at any step as :
-
-```
-connection.header
-```
-
-* Connection next actions
