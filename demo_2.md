@@ -10,12 +10,15 @@ Speakers : Stanislas Rapacchi & Aurélien Trotier
 
  - [Foreword](#foreword)
  - [Setup for demo](#Setup-for-demo)
- - [Part 1: Read the trajectory](Read-the-trajectory)
+ - [Part 1: Read the trajectory](#Part-1: Read-the-trajectory)
     - [Take a look at the data](#Take-a-look-at-the-data)
     - [Correct the reader](Correct-the-reader)
-    - [Part 1: Conclusion](#Part-1:-Conclusion)
+    - [Part 1: Conclusion](#Part-1: Conclusion)
  - [Part 2: Reconstruction of non-cartesian data using BART](#Part-2:-Reconstruction-of-non-cartesian-data-using-BART)
     - [Data format in BART](#Data-format-in-BART)
+    - [Simple gridding : Adjoint](#Simple-gridding : Adjoint)
+    - [Iterative gridding : Inverse](#Iterative-gridding : Inverse)
+- [Part 3: Send the data](#Part-3: Send-the-data)
 
 ## Foreword
 
@@ -351,9 +354,62 @@ Image is not anymore blurred and results is suppose to be better.
 Should i use the adjoint (with density) or iterative methode ?
 
 * If you want to be fast (real-time imaging) the adjoint is faster.
-
 * For 3D trajectories, the inverse nufft might not converge.
-
 * If the reconstruction is not converging in nufft, it will not converge in the pics tool and you will also need to pass the weight to the function using the option **-p** 
 
-  
+
+
+
+
+## Part 3: Send the data
+
+Now we have 2 images (adjoint and inverse) and we want to send the results to gadgetron.
+
+First we will permute the data accordingly to the gadgetron convention : [channel, readout, phase encoding, slice encoding]
+
+```matlab
+%% Permute data : channel, readout, PE, SE
+img_to_send{1}=permute(igrid,[4, 1, 2, 3]);
+img_to_send{2}=permute(agrid,[4, 1, 2, 3]);
+```
+
+In order to send the image we have to create an **image** object with the function 
+
+```matlab
+image = gadgetron.types.Image.from_data(data, reference)
+```
+
+where data is our image and reference is the header of one readout. We will use this function to extract it : 
+
+```matlab
+%% suppport functions
+function reference = reference_header(recon_data)
+    % We pick the first header from the header arrays - we need it to initialize the image meta data.    
+    reference = structfun(@(arr) arr(:, 1)', recon_data.bits.buffer.headers, 'UniformOutput', false);
+end
+
+```
+
+In order to send the 2 images we will loop through img_to_send and send them one-by-one.
+
+```matlab
+for ii=1:length(img_to_send)
+    image = gadgetron.types.Image.from_data(img_to_send{ii}, reference_header(acquisition));
+    image.header.image_type = gadgetron.types.Image.MAGNITUDE;
+    
+    disp("Sending image to client.");
+    connection.send(image);
+end
+```
+
+
+
+**Our gadget is now completed**. 
+
+You should be able to get a .h5 file with 2 images inside. You can either visualize it using the **ismrmrdviewer** or the matlab support functions of the repository : 
+
+```matlab
+img = read_image_h5();
+figure; imshow(img(:,:,1),[])
+```
+
