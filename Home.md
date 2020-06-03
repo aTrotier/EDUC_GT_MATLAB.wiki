@@ -4,12 +4,12 @@ Welcome to the EDUC_GT_MATLAB wiki!
 
 1. Setup matlab and verify installation
 2. Introduction to Matlab-Gadgetron
- * Classes, packages in +folder, nested functions
- * Data types
+   * Classes, packages in +folder, nested functions
+   * Data types
 3. Matlab insertion and usage
- * Insert a passthrough 
- * Debug with Matlab listening
- * Retrieve connection header and next item
+   * Insert a passthrough 
+   * Debug with Matlab listening
+   * Retrieve connection header and next item
 6. Demo 1: MP2RAGE reconstruction
    * Bucket -> Show workflow latency difference
    * Buffer -> Enhancing steps to allow multiple dimensions
