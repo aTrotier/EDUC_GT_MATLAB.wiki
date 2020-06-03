@@ -24,6 +24,6 @@ Welcome to the EDUC_GT_MATLAB wiki!
    * Reconstruction with BART (called from Matlab)
    * Image processing gadget
 7. Demo 2: Non-Cartesian 
-   * Reconstruction in Matlab (NUFFT or https://github.com/marcsous/nufft_3d)
+   * trajectory / dcf -> change reader part
    * Reconstruction using BART from Matlab
-   * Add trajectory to acquisition and forward to gadgetron GriddingGadget
+   * Add trajectory to acquisition and forward to gadgetron GriddingGadget (**Not enough time**)
