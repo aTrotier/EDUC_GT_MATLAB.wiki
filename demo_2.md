@@ -13,12 +13,13 @@ Speakers : Stanislas Rapacchi & Aurélien Trotier
  - [Read the trajectory](#Read-the-trajectory)
     - [Take a look at the data](#Take-a-look-at-the-data)
     - [Correct the reader](Correct-the-reader)
-    - [Conclusion](#Conclusion)
+    - [Conclusion for trajectory](#Conclusion-for-trajectory)
  - [Reconstruction of non-cartesian data using BART](#Reconstruction-of-non-cartesian-data-using-BART)
     - [Data format in BART](#Data-format-in-BART)
     - [Simple gridding Adjoint](#Simple-gridding-Adjoint)
     - [Iterative gridding Inverse](#Iterative-gridding-Inverse)
 - [Send the data](#Send-the-data)
+- [Conclusion](#Conclusion)
 
 ## Foreword
 
@@ -259,7 +260,7 @@ ans =
 
 
 
-### Conclusion
+### Conclusion for trajectory
 
 We are able to read the non-cartesian data in matlab. As we saw, non-cartesian acquisition are often not well tagged/filled and requires to check the data/trajectory.
 
@@ -291,27 +292,7 @@ traj = traj*connection.header.encoding.encodedSpace.fieldOfView_mm.x; % scaling 
 
 ### Simple gridding Adjoint
 
-Multiple possibilities are available under BART to do non-cartesian reconstruction. We will first work with the more obvious command **nufft**  for non-uniform fast fourier transform. Use `bart('nufft -h');` to see the different options :
-
-```matlab
->> bart('nufft -h')
-Usage: nufft [-a] [-i] [-d ...] [-t] [-r] [-c] [-l f] [-P] [-s] [-g] [-1] <traj> <input> <output>
-
-Perform non-uniform Fast Fourier Transform.
-
--a		adjoint
--i		inverse
--d x:y:z      	dimensions
--t		Toeplitz embedding for inverse NUFFT
--r		turn-off Toeplitz embedding for inverse NUFFT
--c		Preconditioning for inverse NUFFT
--l lambda      	l2 regularization
--P		periodic k-space
--s		DFT
--g		GPU (only inverse)
--1		use/return oversampled grid
--h		help
-```
+Multiple possibilities are available under BART to do non-cartesian reconstruction. We will first work with the more obvious command **nufft**  for non-uniform fast fourier transform. 
 
 The standard gridding is called with the option -a for adjoint reconstruction. The gridding operation is performed for each channel. We will do a sum-of-square reconstruction after that using the command `rss` of bart and then plot the results;
 
@@ -412,4 +393,23 @@ You should be able to get a .h5 file with 2 images inside. You can either visual
 img = read_image_h5();
 figure; imshow(img(:,:,1),[])
 ```
+
+
+
+## Conclusion
+
+During this lecture, you learn how to deal with non-cartesian datasets (particularly the trajectory)  reconstruct them using the BART toolbox and send the image back to Gadgetron.
+
+If you want to obtain more information about BART, they launched a [webinar](https://github.com/mrirecon/bart-webinars) a few weeks ago which cover a lot of the BART toolbox possibilities including the non-cartesian recontruction. 
+
+If you don't want to use BART, there is also a lot of different toolbox available to reconstruct non-cartesian imaging for matlab : 
+
+* [gpuNUFFT](https://github.com/andyschwarzl/gpuNUFFT)
+* [IRT toolbox](http://web.eecs.umich.edu/~fessler/code/mri.htm)
+* [nufft_3D](https://github.com/marcsous/nufft_3d)
+
+Other possibilities for non-cartesian acquisition is available :
+
+* Read the acquisition, fill the trajectory field and send back the data to gadgetron in order to use the C++ gadget of the gridding
+* 
 
