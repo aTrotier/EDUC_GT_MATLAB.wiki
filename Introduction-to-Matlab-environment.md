@@ -1,6 +1,4 @@
-# Introduction to Matlab environment
-
-	### Review formalism of Matlab scripts and code
+	### Aim: Review formalism of Matlab scripts and code
 
 * Classes, packages in +folder, nested functions
 
