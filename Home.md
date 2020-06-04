@@ -15,7 +15,7 @@ Welcome to the EDUC_GT_MATLAB wiki!
    * Buffer -> Enhancing steps to allow multiple dimensions
    * Reconstruction with BART (called from Matlab)
    * Image processing gadget
-7. Demo 2: Non-Cartesian 
+7. [Demo 2: Non-Cartesian](https://github.com/aTrotier/EDUC_GT_MATLAB/wiki/Demo-2:-Non-Cartesian)
    * trajectory / dcf -> change reader part
    * Reconstruction using BART from Matlab
    * Add trajectory to acquisition and forward to gadgetron GriddingGadget (**Not enough time**)
