@@ -3,10 +3,10 @@ Welcome to the EDUC_GT_MATLAB wiki!
 # Plan
 
 1. Setup matlab and verify installation
-2. Introduction to Matlab-Gadgetron
+2. [Introduction to Matlab-Gadgetron](https://github.com/aTrotier/EDUC_GT_MATLAB/wiki/Introduction-to-Matlab-environment)
    * Classes, packages in +folder, nested functions
    * Data types
-3. Matlab insertion and usage
+3. [Matlab insertion and usage](https://github.com/aTrotier/EDUC_GT_MATLAB/wiki/Matlab-gadget-insertion-and-execute-or-debug)
    * Insert a passthrough 
    * Debug with Matlab listening
    * Retrieve connection header and next item
