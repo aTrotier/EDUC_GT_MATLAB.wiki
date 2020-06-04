@@ -136,7 +136,10 @@ For prototyping we will work in matlab debug mode :
 * in matlab console -> `gadgetron.external.listen(18000,@GT_reco_nonCart)``
 * start gadgetron server in a console : `gadgetron`
 * call gadgetron from the client (change the path of input/ouput/config file) : 
-```gadgetron_ismrmrd_client -f /home/atrotier/GITHUB/EDUC_GT_MATLAB/data/spiral_2D_ssfp.h5 -o /home/atrotier/GITHUB/EDUC_GT_MATLAB/data/out/out_spiral_2D.h5 -C /home/atrotier/GITHUB/EDUC_GT_MATLAB/config/demo_2_nonCart.xml```
+
+```
+gadgetron_ismrmrd_client -f /home/atrotier/GITHUB/EDUC_GT_MATLAB/data/spiral_2D_ssfp.h5 -o /home/atrotier/GITHUB/EDUC_GT_MATLAB/data/out/out_spiral_2D.h5 -C /home/atrotier/GITHUB/EDUC_GT_MATLAB/config/demo_2_nonCart.xml
+```
 
 Matlab should stop the script at your breakpoint.
 
