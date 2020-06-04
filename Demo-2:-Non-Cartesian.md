@@ -130,13 +130,20 @@ acquisition = next_acquisition(); % Call input function to produce the next
 end
 ```
 
-
-
 This function is pretty empty but we want to prototype the reconstruction from there.
+For prototyping we will work in matlab debug mode : 
+* Put a breakpoint at the beginning of the matlab function.
+* in matlab console -> `gadgetron.external.listen(18000,@GT_reco_nonCart)``
+* start gadgetron server in a console : `gadgetron`
+* call gadgetron from the client (change the path of input/ouput/config file) : 
+`gadgetron_ismrmrd_client -f /home/atrotier/GITHUB/EDUC_GT_MATLAB/data/spiral_2D_ssfp.h5 -o /home/atrotier/GITHUB/EDUC_GT_MATLAB/data/out/out_spiral_2D.h5 -C /home/atrotier/GITHUB/EDUC_GT_MATLAB/config/demo_2_nonCart.xml`
+
+Matlab should stop the script at your breakpoint.
 
 ## Read the trajectory
 
 ### Take a look at the data
+
 
 We first want to know how is stored the non-cartesian data and what field is available. Put a breakpoint on end and take a look at **acquisition**. Some fields are empty, like **acquisition.bits.reference** which means no readout has been tag as a reference readout in the sequence. 
 
