@@ -174,7 +174,7 @@ function allimg = accumulate()
             %the data type changes from 'complex' to 'real'
             allimages(1).header.image_type = gadgetron.types.Image.REAL;
             %increment series index
-            allimages(1).header.image_series_index=images(1).header.image_series_index+1;
+            allimages(1).header.image_series_index=allimages(1).header.image_series_index+1;
             %send
             connection.send(allimages(1));
             break; 
