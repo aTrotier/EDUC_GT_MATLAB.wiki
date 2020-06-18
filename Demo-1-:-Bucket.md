@@ -236,5 +236,7 @@ end
 
 Most of the time we will use the gadget **BucketToBuffer** before calling matlab. However in some case using the bucket is faster than loading the ReconData object for example for sparse acquisition with a lot of line not read like Compressed-Sensing ([see this issue](https://github.com/gadgetron/gadgetron/issues/808)) :
 
-* Buffer : 213 sec
-* Bucket + matlab buffer : 37 sec  
+For a kspace size of : **Data dimensions [RO E1 E2 CHA N S SLC] : [320 320 240 64 2 1 1]** with an acceleration factor of 8.
+
+* Sending the ReconData (Buffer) to matlab : 213 sec
+* Sending the Bucket to matlab then buffer  : 37 sec  
